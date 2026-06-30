@@ -1,0 +1,13 @@
+.env
+__pycache__/
+*.pyc
+venv/
+.venv/
+env/
+logs/
+data/raw/
+data/processed/
+target/
+dbt_packages/
+.pytest_cache/
+*.log

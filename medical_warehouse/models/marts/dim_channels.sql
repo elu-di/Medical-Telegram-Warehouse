@@ -1,0 +1,18 @@
+with stg_messages as (
+    select * from {{ ref('stg_telegram_messages') }}
+)
+
+select
+    md5(channel_name) as channel_key,
+    channel_name,
+    case 
+        when channel_name ilike '%Pharma%' then 'Pharmaceutical'
+        when channel_name ilike '%Cosmetics%' then 'Cosmetics'
+        else 'Medical'
+    end as channel_type,
+    min(message_date) as first_post_date,
+    max(message_date) as last_post_date,
+    count(message_id) as total_posts,
+    avg(views) as avg_views
+from stg_messages
+group by 1, 2, 3

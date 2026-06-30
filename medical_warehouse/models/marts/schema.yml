@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: dim_channels
+    description: "Dimension table containing Telegram channels information"
+    columns:
+      - name: channel_key
+        description: "Surrogate key for the channel"
+        tests:
+          - unique
+          - not_null
+      - name: channel_type
+        description: "Assigned industry type (Medical/Cosmetics/Pharmaceutical)"
+  - name: dim_dates
+    description: "Dimension table storing dates"
+    columns:
+      - name: date_key
+        description: "Integer representation of date YYYYMMDD"
+        tests:
+          - unique
+          - not_null
+  - name: fct_messages
+    description: "Fact table for individual telegram messages"
+    columns:
+      - name: message_id
+        description: "Unique identity for each message"
+        tests:
+          - unique
+          - not_null
+      - name: channel_key
+        description: "Foreign key to dim_channels"
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_channels')
+              field: channel_key
+      - name: date_key
+        description: "Foreign key to dim_dates"
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_dates')
+              field: date_key
